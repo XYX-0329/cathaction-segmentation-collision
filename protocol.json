@@ -1,0 +1,32 @@
+{
+  "seed": 20261218,
+  "patch": 128,
+  "batch": 8,
+  "initial_steps": 800,
+  "refine_steps": 600,
+  "rounds": 3,
+  "threshold": 0.5,
+  "widths": [
+    16,
+    8,
+    8
+  ],
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "review_weights": [
+    1,
+    4,
+    4
+  ],
+  "primary": "dual2 minus self2, mean paired Dice per frame, macro average over the three prefix groups",
+  "archive_sha256": "087c8f971e0455ad67d092a944df75ee7244cbead10e1091c26046ea271e2cf5",
+  "outer_groups": [
+    1,
+    2,
+    3
+  ],
+  "empty_mask": "both empty=1, only one empty=0; report nonempty subset separately",
+  "image": "512x512 full field, grayscale replicated across three channels, /255",
+  "patch_sampling": "uniform over training frames and valid 128x128 crop origins; flips and right-angle rotations",
+  "inference_batch": 4
+}

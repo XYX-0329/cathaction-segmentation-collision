@@ -1,0 +1,390 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CATHACTION 双模型自检",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/check_model.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION 长程实验",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/launch.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "CATHACTION 数据验收",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/audit_data.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION 分组与断点自检",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/preflight.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION Task 2 串行接续",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/task2/serial_tasks.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/task2",
+        "env": {
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "OMP_NUM_THREADS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION Task 2 独立自检",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/task2/test_pipeline.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/task2",
+        "env": {
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "OMP_NUM_THREADS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION Task 2 仅下载",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/task2/download.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/task2",
+        "env": {
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "OMP_NUM_THREADS": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION 自动更新图表",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/reporting/build.py",
+        "--watch"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/reporting",
+        "env": {
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION 立即生成报告",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/reporting/build.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/reporting",
+        "env": {
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION 前景概率诊断",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/diagnostics/probe.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      }
+    },
+    {
+      "label": "CATHACTION V2 混合分割与错误复核",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/v2/schedule.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/v2",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION SegFormer 配对实验",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/segformer/schedule.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/segformer",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION V3 基础模型微调",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/base_v3/main.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base_v3",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION V4 导丝分割单项对照",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/base_v4/main.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base_v4",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION V5 16张过拟合自检",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/base_v5/overfit16.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base_v5",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CATHACTION V5.2 + V5.3 整图训练与留出验证",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/base_v5/generalization/train.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/base_v5/generalization",
+        "env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTORCH_ENABLE_MPS_FALLBACK": "1",
+          "MPLCONFIGDIR": "${workspaceFolder}/reporting/.mpl"
+        }
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}

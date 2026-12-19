@@ -1,0 +1,17 @@
+{
+  "size": 384,
+  "stride": 4,
+  "batch": 6,
+  "detector_steps": 4000,
+  "refiner_steps": 1600,
+  "seed": 20261218,
+  "lr": 0.0006,
+  "primary": "dual2 minus self2 on valid_phantom, mean AP at IoU 0.50 to 0.95 by 0.05, 101 recall points",
+  "secondary": "valid_animal (cross-domain), AP50 and classwise AP",
+  "classes": [
+    0,
+    1
+  ],
+  "rounds": 3,
+  "save_every": 100
+}
