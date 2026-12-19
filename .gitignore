@@ -34,3 +34,31 @@ weights/
 STATUS.md
 RESULTS.md
 verified.json
+
+# Local reports, case material and derived artifacts
+reporting/course_*/
+**/.qa/
+*.docx
+*.pdf
+*.svg
+*.webp
+*.tif
+*.tiff
+*.bmp
+*.mkv
+*.mov
+*.nii*
+*.pkl
+*.tar*
+*.safetensors
+*.jsonl
+*.parquet
+*.xlsx
+*.tsv
+*.gz
+*.7z
+*.html
+**/paired_series.csv
+# Only these reviewed aggregate assets belong to the public report
+!/docs/figures/fig[1-7].png
+!/docs/CathAction-report.zh-CN.pdf
